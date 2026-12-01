@@ -87,6 +87,10 @@ The tracker stores the click time, source page, referrer, position, browser user
 
 Replace the files, keep your `config.php` and `storage/` folder, then open `admin/migrate.php?key=YOUR_MIGRATE_KEY` if the release adds database changes. The key is `setup.migrate_key` in `config.php`.
 
+## Support the project
+
+URL Click Tracker is free. If it helps you, you can [buy me a coffee](https://buymeacoffee.com/carlstarus).
+
 ## Contributing
 
 Bug reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
