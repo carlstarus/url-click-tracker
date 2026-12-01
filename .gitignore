@@ -1,0 +1,14 @@
+# Private files created on your server. Never publish these.
+tracker/config.php
+tracker/storage/*
+!tracker/storage/.gitkeep
+!tracker/storage/.htaccess
+*.sql.bak
+*.sql.gz
+*dump*.sql
+*.log
+.env
+.DS_Store
+
+# Local-only marketing copy. Never publish this to the repo.
+marketing-submissions/

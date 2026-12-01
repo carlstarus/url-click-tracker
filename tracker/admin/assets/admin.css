@@ -1,0 +1,257 @@
+
+:root{
+  --ta-bg: #0b1220;
+  --ta-panel: #0f1a2e;
+  --ta-panel-2: #111f38;
+  --ta-border: rgba(255,255,255,0.08);
+  --ta-text: rgba(255,255,255,0.92);
+  --ta-muted: rgba(255,255,255,0.65);
+  --ta-link: rgba(255,255,255,0.88);
+  --ta-link-hover: rgba(255,255,255,1);
+  --ta-accent: #3b82f6;
+  --ta-card: #ffffff;
+  --ta-card-bg: #f6f7fb;
+}
+
+body.ta-admin{
+  background: var(--ta-card-bg);
+  color: #000000;
+}
+
+.ta-shell{
+  min-height: 100vh;
+  display: flex;
+}
+
+.ta-sidebar{
+  width: 260px;
+  background: var(--ta-bg);
+  color: var(--ta-text);
+  border-right: 1px solid var(--ta-border);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.ta-brand{
+  padding: 18px 18px 12px 18px;
+}
+
+.ta-brand-link{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ta-text);
+}
+
+.ta-brand-link:hover{
+  color: var(--ta-link-hover);
+}
+
+.ta-brand-dot{
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--ta-accent);
+  box-shadow: 0 0 0 4px rgba(59,130,246,0.18);
+}
+
+.ta-brand-text{
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.ta-nav{
+  padding: 6px 10px 10px 10px;
+  overflow-y: auto;
+}
+
+.ta-nav-group{
+  margin-top: 10px;
+}
+
+.ta-nav-group-title{
+  font-size: 11px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--ta-muted);
+  padding: 10px 10px 6px 10px;
+}
+
+.ta-nav-link{
+  display: flex;
+  align-items: center;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 4px 6px;
+  color: var(--ta-link);
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.ta-nav-link:hover{
+  color: var(--ta-link-hover);
+  background: rgba(255,255,255,0.06);
+}
+
+.ta-nav-link.ta-active{
+  background: rgba(59,130,246,0.18);
+  border-color: rgba(59,130,246,0.25);
+  color: #ffffff;
+}
+
+.ta-nav-label{
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ta-sidebar-footer{
+  margin-top: auto;
+  padding: 10px 12px 14px 12px;
+  border-top: 1px solid var(--ta-border);
+}
+
+.ta-logout{
+  justify-content: center;
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.12);
+}
+
+.ta-sidebar-meta{
+  padding: 0 10px;
+  color: var(--ta-muted);
+}
+
+.ta-main{
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ta-topbar{
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(20,30,50,0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+}
+
+.ta-topbar-left{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ta-page-title{
+  font-weight: 700;
+  color: #0b1320;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 60vw;
+}
+
+.ta-topbar-right{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ta-user{
+  text-align: right;
+  line-height: 1.1;
+  margin-right: 6px;
+}
+
+.ta-user-name{
+  font-weight: 700;
+  font-size: 13px;
+  color: #0b1320;
+}
+
+.ta-user-email{
+  font-size: 12px;
+  color: rgba(11,19,32,0.55);
+}
+
+.ta-content{
+  padding: 18px 18px 26px 18px;
+}
+
+.ta-sidebar-toggle{
+  display: none;
+}
+
+.ta-burger{
+  display: inline-block;
+  width: 16px;
+  height: 10px;
+  position: relative;
+}
+
+.ta-burger::before,
+.ta-burger::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(11,19,32,0.75);
+  border-radius: 2px;
+}
+
+.ta-burger::before{ top: 0; }
+.ta-burger::after{ bottom: 0; }
+.ta-burger{
+  background: rgba(11,19,32,0.75);
+  height: 2px;
+  border-radius: 2px;
+  margin-top: 4px;
+}
+
+/* Make Bootstrap cards look cleaner inside the shell */
+.ta-content .card{
+  border: 1px solid rgba(20,30,50,0.08);
+  border-radius: 18px;
+}
+
+/* Mobile behavior */
+@media (max-width: 991.98px){
+  .ta-sidebar{
+    position: fixed;
+    left: -280px;
+    top: 0;
+    z-index: 50;
+    transition: left 160ms ease;
+  }
+
+  body.ta-sidebar-open .ta-sidebar{
+    left: 0;
+  }
+
+  .ta-sidebar-toggle{
+    display: inline-flex;
+  }
+
+  body.ta-sidebar-open::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.38);
+    z-index: 40;
+  }
+
+  .ta-page-title{
+    max-width: 45vw;
+  }
+}

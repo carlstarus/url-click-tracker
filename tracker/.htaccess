@@ -1,0 +1,20 @@
+# URL Click Tracker
+
+Options -Indexes
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Block direct access to sensitive files
+<FilesMatch "(^config(\.example)?\.php|\.(sql|env|lock|log|bak))$">
+  Require all denied
+</FilesMatch>
+
+# Web visitors only need /admin, /go and /install
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(app|migrations|storage)(/|$) - [F,L]
+</IfModule>
